@@ -1,0 +1,70 @@
+{
+	"name": "emdash-auth-oidc",
+	"version": "0.2.0",
+	"description": "Generic OpenID Connect login provider for EmDash CMS",
+	"type": "module",
+	"license": "MIT",
+	"main": "src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./admin": "./src/admin.tsx",
+		"./admin-page": "./src/admin-page.tsx",
+		"./plugin": "./src/plugin.ts",
+		"./middleware": "./src/middleware.ts",
+		"./routes/*": "./src/routes/*"
+	},
+	"files": [
+		"src",
+		"scripts",
+		"!src/**/*.test.ts"
+	],
+	"keywords": [
+		"emdash",
+		"cms",
+		"auth",
+		"oidc",
+		"openid-connect",
+		"sso"
+	],
+	"engines": {
+		"node": ">=22.16"
+	},
+	"scripts": {
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit",
+		"keygen": "node scripts/keygen.mjs"
+	},
+	"peerDependencies": {
+		"@cloudflare/kumo": "*",
+		"@emdash-cms/auth": ">=1.7.0 <2",
+		"emdash": ">=1.7.0 <2",
+		"react": ">=18"
+	},
+	"dependencies": {
+		"jose": "^6.2.19"
+	},
+	"devDependencies": {
+		"@cloudflare/kumo": "2.19.1",
+		"@emdash-cms/auth": "1.7.0",
+		"@types/node": "24.19.4",
+		"@types/react": "19.3.3",
+		"better-sqlite3": "13.2.0",
+		"emdash": "1.7.0",
+		"kysely": "0.29.9",
+		"react": "19.3.1",
+		"typescript": "5.9.3",
+		"vitest": "5.1.0"
+	},
+	"allowScripts": {
+		"better-sqlite3": true,
+		"esbuild": true
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/hogsim/emdash-auth-oidc.git"
+	},
+	"homepage": "https://github.com/hogsim/emdash-auth-oidc#readme",
+	"bugs": {
+		"url": "https://github.com/hogsim/emdash-auth-oidc/issues"
+	}
+}
